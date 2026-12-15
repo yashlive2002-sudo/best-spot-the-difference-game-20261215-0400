@@ -182,8 +182,8 @@ function effects(ctx, h, x0) {
 /** Draws both framed panels for hunt `h`. `options.reveal` shows every unfound difference (results). */
 export function drawPanels(ctx, h, options = {}) {
   const p = h.puzzle;
-  frame(ctx, PANEL_LEFT_X, `ORIGINAL · ${p.spec.scene.name.toUpperCase()}`.slice(0, 34));
-  frame(ctx, PANEL_RIGHT_X, 'SUSPECT COPY');
+  frame(ctx, PANEL_LEFT_X, 'THE ORIGINAL');
+  frame(ctx, PANEL_RIGHT_X, 'THE SUSPECT COPY');
   const blinkSwap = h.blink && Math.floor(h.time * 6) % 2 === 0;
   ctx.drawImage(p.original, PANEL_LEFT_X, PANEL.top);
   ctx.drawImage(blinkSwap ? p.original : p.copy, PANEL_RIGHT_X, PANEL.top);

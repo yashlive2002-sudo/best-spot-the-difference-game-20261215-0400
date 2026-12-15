@@ -55,16 +55,16 @@ export const SCENES = [
   },
   {
     id: 'chefchaouen', name: 'Blue Medina, Chefchaouen', country: 'Morocco',
-    sky: ['#f2a66b', '#ffe2b0'], sun: '#fff2c8', far: '#9a7c84', mid: '#7f8fb5', ground: '#9fb3d6',
+    sky: ['#f2a66b', '#ffe2b0'], sun: '#fff2c8', far: '#9a7c84', mid: '#7f8fb5', ground: '#c9ad8a',
     water: '#5f8fa3', peaks: 'hills', horizon: 0.3,
     walls: [[210, 60, 70], [200, 55, 78], [220, 45, 62]], roofs: [[30, 30, 80], [210, 40, 60]],
     land: ['house', 'house', 'house', 'flowerpot', 'flowerpot', 'cat', 'cart', 'umbrella', 'barrel', 'tree'],
     shore: [], sky_: ['bird'],
   },
   {
-    id: 'vernazza', name: 'Vernazza Harbour, Cinque Terre', country: 'Italy',
+    id: 'vernazza', name: 'Vernazza Harbour', country: 'Italy',
     sky: ['#ee9670', '#ffdcae'], sun: '#fff1c8', far: '#8a7486', mid: '#5f7652', ground: '#b49a74',
-    water: '#3d86a8', peaks: 'cliff', horizon: 0.44,
+    water: '#3d86a8', peaks: 'cliff', horizon: 0.44, region: 'Cinque Terre, Italy',
     walls: [[30, 80, 65], [10, 65, 62], [50, 85, 70], [355, 55, 70]], roofs: [[15, 50, 40], [20, 40, 35]],
     land: ['house', 'house', 'house', 'tower', 'umbrella', 'flowerpot', 'cat', 'flag'],
     shore: ['boat', 'boat', 'boat'], sky_: ['bird', 'kite'],
@@ -127,16 +127,28 @@ export function layoutScene(scene, seed) {
     ? [
         { y: horizonY + 4, s: 34, kinds: ['house', 'house', 'tower', 'house', 'pine'], count: 9 },
         { y: waterBottom - 10, s: 34, kinds: scene.shore, count: 3, water: true },
-        { y: waterBottom + 52, s: 50, kinds: scene.land, count: 6 },
-        { y: waterBottom + 112, s: 62, kinds: scene.land, count: 5 },
-        { y: PANEL.height - 14, s: 72, kinds: scene.land.filter((k) => k !== 'house' && k !== 'tower'), count: 4 },
+        { y: waterBottom + 50, s: 54, kinds: scene.land, count: 7 },
+        { y: waterBottom + 108, s: 66, kinds: scene.land, count: 6 },
+        { y: PANEL.height - 12, s: 78, kinds: scene.land.filter((k) => k !== 'house' && k !== 'tower'), count: 5 },
       ]
     : [
-        { y: horizonY + 4, s: 36, kinds: ['house', 'house', 'tower', 'house', 'tree'], count: 9 },
-        { y: horizonY + 70, s: 50, kinds: scene.land, count: 7 },
-        { y: horizonY + 140, s: 62, kinds: scene.land, count: 6 },
-        { y: Math.min(PANEL.height - 14, horizonY + 210), s: 74, kinds: scene.land.filter((k) => k !== 'house' && k !== 'tower'), count: 5 },
+        { y: horizonY + 4, s: 38, kinds: ['house', 'house', 'tower', 'house', 'tree'], count: 10 },
+        { y: horizonY + 66, s: 54, kinds: scene.land, count: 8 },
+        { y: horizonY + 134, s: 66, kinds: scene.land, count: 7 },
+        { y: Math.min(PANEL.height - 12, horizonY + 206), s: 78, kinds: scene.land.filter((k) => k !== 'house' && k !== 'tower'), count: 6 },
       ];
+  // A village climbing the far slope: small houses in two staggered tiers above the skyline.
+  const tiers = scene.peaks === 'roofs' ? 1 : 2;
+  for (let tier = 0; tier < tiers; tier += 1) {
+    const count = 11 - tier * 2;
+    const step = PANEL.width / count;
+    for (let i = 0; i < count; i += 1) {
+      if (rng.chance(0.25)) continue;
+      const x = step * (i + 0.5 + (tier % 2) * 0.5) + rng.range(-step * 0.2, step * 0.2);
+      if (x > PANEL.width - 12) continue;
+      add(rng.chance(0.85) ? 'house' : 'tower', x, horizonY - 12 - tier * 22 + rng.range(-3, 3), 22 - tier * 3);
+    }
+  }
   for (const row of rows) {
     const step = PANEL.width / row.count;
     for (let i = 0; i < row.count; i += 1) {

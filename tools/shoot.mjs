@@ -56,6 +56,28 @@ for (const shot of shots) {
   writeFileSync(file, Buffer.from(shotResult.result.data, 'base64'));
   console.log(`${shot.name}: ${statSync(file).size} bytes`);
 }
+// A short live play: open the gallery, press Enter, click twice, hold BLINK, and save the frame.
+await send('Page.navigate', { url: 'http://127.0.0.1:8093/index.html' });
+await sleep(800);
+const key = async (k, code, type = 'both') => {
+  if (type !== 'up') await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code });
+  if (type !== 'down') await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code });
+};
+const click = async (x, y) => {
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+};
+await key('Enter', 'Enter');
+await sleep(1500);
+await click(300, 300);
+await click(900, 420);
+await key('1', 'Digit1');
+await key('3', 'Digit3', 'down');
+await sleep(2500);
+const live = await send('Page.captureScreenshot', { format: 'jpeg', quality: 70 });
+await key('3', 'Digit3', 'up');
+writeFileSync(join(outDir, 'live-play.jpg'), Buffer.from(live.result.data, 'base64'));
+console.log('live-play.jpg saved');
 ws.close();
 proc.kill();
 server.kill();

@@ -62,11 +62,11 @@ export function stageShot(game, name) {
     game.screen = 'hunt';
     return;
   }
-  // The cover: Oia, puzzle 37, mid-hunt. Four found, one repainted, the lens up, a snatch just made.
-  const h = newHunt(buildPuzzle(36));
-  playTo(h, 22.3, [
-    { at: 3.0, run: findOne(false) }, { at: 6.5, run: findOne(false) }, { at: 10.0, run: findOne(false) },
-    { at: 20.4, run: (x) => useLens(x) }, { at: 21.0, run: missAt(520, 60) }, { at: 22.0, run: findOne(true) },
+  // The cover: Oia, puzzle 45, mid-hunt. Three found, one repainted, four left, the lens up, a snatch just made.
+  const h = newHunt(buildPuzzle(44));
+  playTo(h, 21.3, [
+    { at: 3.0, run: findOne(false) }, { at: 7.5, run: findOne(false) },
+    { at: 19.4, run: (x) => useLens(x) }, { at: 20.0, run: missAt(520, 60) }, { at: 21.0, run: findOne(true) },
   ]);
   game.hunt = h;
   game.screen = 'hunt';
